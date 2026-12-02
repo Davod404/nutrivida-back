@@ -2,6 +2,8 @@ package cl.duoc.nutrivida.config;
 
 import cl.duoc.nutrivida.nutricionista.model.Nutricionista;
 import cl.duoc.nutrivida.nutricionista.repository.NutricionistaRepository;
+import cl.duoc.nutrivida.paciente.model.Paciente;
+import cl.duoc.nutrivida.paciente.repository.PacienteRepository;
 import cl.duoc.nutrivida.servicio.model.ServicioNutricional;
 import cl.duoc.nutrivida.servicio.repository.ServicioNutricionalRepository;
 import cl.duoc.nutrivida.usuario.model.Usuario;
@@ -22,6 +24,7 @@ public class DataSeeder {
             ServicioNutricionalRepository servicioRepo,
             UsuarioRepository usuarioRepo,
             NutricionistaRepository nutricionistaRepo,
+            PacienteRepository pacienteRepo,
             PasswordEncoder passwordEncoder
     ) {
         return args -> {
@@ -64,7 +67,14 @@ public class DataSeeder {
                 nutri.setRol("Nutricionista");
                 nutri.setActivo(true);
 
-                usuarioRepo.saveAll(List.of(admin, nutri));
+                Usuario pacienteUser = new Usuario();
+                pacienteUser.setUsername("paciente");
+                pacienteUser.setEmail("paciente@nutrivida.cl");
+                pacienteUser.setPasswordHash(passwordEncoder.encode("paciente123"));
+                pacienteUser.setRol("Paciente");
+                pacienteUser.setActivo(true);
+
+                usuarioRepo.saveAll(List.of(admin, nutri, pacienteUser));
 
                 Nutricionista perfilNutri = new Nutricionista();
                 perfilNutri.setUsuario(nutri);
@@ -73,7 +83,15 @@ public class DataSeeder {
                 perfilNutri.setFechaContratacion(LocalDate.of(2023, 3, 4));
                 nutricionistaRepo.save(perfilNutri);
 
-                System.out.println("✅ Usuarios de prueba y perfil de nutricionista creados.");
+                Paciente perfilPaciente = new Paciente();
+                perfilPaciente.setUsuario(pacienteUser);
+                perfilPaciente.setNombre("Valentina");
+                perfilPaciente.setApellido("Soto");
+                perfilPaciente.setFechaNacimiento(LocalDate.of(1998, 5, 14));
+                perfilPaciente.setObjetivoNutricional("Mejorar hábitos alimentarios y composición corporal");
+                pacienteRepo.save(perfilPaciente);
+
+                System.out.println("✅ Usuarios de prueba (Admin, Nutricionista y Paciente) creados.");
             }
         };
     }

@@ -35,6 +35,24 @@ public class TratamientoPaciente {
     @JoinColumn(name = "nutricionista_id", nullable = false)
     private Nutricionista nutricionista;
 
+    @Column(name = "titulo_plan", nullable = false, length = 120)
+    private String tituloPlan;
+
+    @Column(name = "calorias_diarias")
+    private Integer caloriasDiarias;
+
+    @Column(name = "objetivo", length = 255)
+    private String objetivo;
+
+    @Column(name = "consejo_nutricionista", length = 500)
+    private String consejoNutricionista;
+
+    @Column(name = "comidas_json", columnDefinition = "TEXT")
+    private String comidasJson;
+
+    @Column(name = "vasos_hidratacion")
+    private Integer vasosHidratacion;
+
     @Column(name = "fecha_inicio", nullable = false)
     private LocalDate fechaInicio;
 
@@ -51,6 +69,9 @@ public class TratamientoPaciente {
         }
         if (this.estado == null) {
             this.estado = "En curso";
+        }
+        if (this.vasosHidratacion == null) {
+            this.vasosHidratacion = 0;
         }
     }
 }
